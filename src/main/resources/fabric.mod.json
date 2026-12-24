@@ -1,6 +1,6 @@
 {
 	"schemaVersion": 1,
-	"id": "preconnectpassword",
+	"id": "ewmson_preconnectpassword",
 	"version": "${version}",
 	"name": "PreConnectPassword",
 	"description": "This is an example description! Tell everyone what your mod is about!",
@@ -22,7 +22,9 @@
 			}
 		]
 	},
-	"mixins": [],
+	"mixins": [
+		"preconnectpassword.mixins.json"
+	],
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~26.4.1",

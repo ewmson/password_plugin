@@ -9,7 +9,11 @@ pluginManagement {
 
 	plugins {
 		id("net.fabricmc.fabric-loom") version providers.gradleProperty("loom_version")
-	}
+        kotlin("jvm") version "2.5.0"
+    }
+}
+plugins {
+    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
 
 rootProject.name = "preconnectpassword"
