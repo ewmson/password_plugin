@@ -28,7 +28,6 @@ public abstract class ServerCommonPacketListenerImplMixin {
             Optional<Tag> payload,
             Operation<Void> original
     ) {
-        System.err.println("RUNNING!!");
         if ((Object) this instanceof ServerConfigurationPacketListenerImpl configHandler) {
             if (InputPasswordTask.handleDialogSubmit(configHandler, server, id, payload.orElse(null))) {
                 return;
