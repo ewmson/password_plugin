@@ -2,7 +2,7 @@
 
 This plugin tries to makes a preconnect password if entered correctly will allow connections.
 
-We allow per uuid passwords as well as global passwords.
+We allow a global password, but maybe per uuid in the future.
 
 ## Setup
 
