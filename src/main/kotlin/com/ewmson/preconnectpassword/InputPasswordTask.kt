@@ -25,11 +25,9 @@ import java.util.function.Consumer
 class InputPasswordTask :
     ConfigurationTask {
     companion object {
-        val TYPE = ConfigurationTask.Type("ewmson_preconnectpassword:password_verification")
-        val SUBMIT_PASSWORD_ACTION_ID =
-            Identifier.fromNamespaceAndPath("ewmson_preconnectpassword", "submit_password")
-        val DISCONNECT_ACTION_ID =
-            Identifier.fromNamespaceAndPath("ewmson_preconnectpassword", "disconnect")
+        val TYPE = ConfigurationTask.Type(PreConnectPassword.id("password_verification").toString())
+        val SUBMIT_PASSWORD_ACTION_ID = PreConnectPassword.id("submit_password")
+        val DISCONNECT_ACTION_ID = PreConnectPassword.id("disconnect")
 
         @JvmStatic
         fun handleDialogSubmit(
