@@ -30,7 +30,6 @@ class InputPasswordTask :
             Identifier.fromNamespaceAndPath("ewmson_preconnectpassword", "submit_password")
         val DISCONNECT_ACTION_ID =
             Identifier.fromNamespaceAndPath("ewmson_preconnectpassword", "disconnect")
-        const val SERVER_PASSWORD = "insecure_password"
 
         @JvmStatic
         fun handleDialogSubmit(
@@ -43,7 +42,7 @@ class InputPasswordTask :
             return when (actionID) {
                 DISCONNECT_ACTION_ID -> {
                     handler.send(ClientboundClearDialogPacket.INSTANCE)
-                    disconnectFromDialog(handler, server, "Disconnected from server. :(")
+                    disconnectFromDialog(handler, server, PreConnectPassword.config.disconnectMessage)
                     true
                 }
 
@@ -51,7 +50,7 @@ class InputPasswordTask :
                     val compound = payload as? CompoundTag
                     val submittedPassword = compound?.getStringOr("password", "") ?: ""
 
-                    if (submittedPassword == SERVER_PASSWORD) {
+                    if (submittedPassword == PreConnectPassword.config.password) {
                         val allowList = AllowList(server.playerList)
                         allowList.addUserToAllowlist(handler.owner)
                         handler.completeTask(TYPE)
@@ -61,7 +60,7 @@ class InputPasswordTask :
                             ClientboundShowDialogPacket(
                                 Holder.direct(
                                     buildDialog(
-                                        Component.literal("Wrong password, try again. :(")
+                                        Component.literal(PreConnectPassword.config.wrongPasswordMessage)
                                             .withStyle(ChatFormatting.RED)
                                     )
                                 )
@@ -78,7 +77,7 @@ class InputPasswordTask :
         fun buildDialog(error: Component? = null): Dialog {
             return ConfirmationDialog(
                 CommonDialogData(
-                    Component.literal("Login to Server :3"),
+                    Component.literal(PreConnectPassword.config.dialogTitle),
                     Optional.empty(),
                     false,
                     false,
@@ -86,7 +85,7 @@ class InputPasswordTask :
                     buildList<DialogBody> {
                         add(
                             PlainMessage(
-                                Component.literal("You are not yet allowlisted, please enter the password."),
+                                Component.literal(PreConnectPassword.config.prompt),
                                 200
                             )
                         )

@@ -10,8 +10,12 @@ object PreConnectPassword : ModInitializer {
 
     private val LOGGER = LoggerFactory.getLogger(MOD_ID)
 
+    lateinit var config: PreConnectConfig
+        private set
 
     override fun onInitialize() {
+        config = PreConnectConfig.load()
+
         ServerConfigurationConnectionEvents.CONFIGURE.register { handler, server ->
             val allowList = AllowList(server.playerList)
             val playerProfile = handler.owner
@@ -23,7 +27,6 @@ object PreConnectPassword : ModInitializer {
             }
 
             handler.addTask(InputPasswordTask())
-//            impl.disconnect(Component.literal("AHHHHHHH"))
         }
     }
 
