@@ -61,7 +61,7 @@ class InputPasswordTask :
                             ClientboundShowDialogPacket(
                                 Holder.direct(
                                     buildDialog(
-                                        Component.literal("Wrong password, try again.")
+                                        Component.literal("Wrong password, try again. :(")
                                             .withStyle(ChatFormatting.RED)
                                     )
                                 )
