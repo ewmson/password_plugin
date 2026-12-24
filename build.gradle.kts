@@ -5,6 +5,7 @@ plugins {
     `maven-publish`
     id("org.jetbrains.kotlin.jvm") version "2.5.0"
     id("org.jetbrains.kotlin.plugin.serialization") version "2.5.0"
+    id("com.modrinth.minotaur") version "2.10.0"
 }
 
 repositories {
@@ -33,8 +34,16 @@ dependencies {
     implementation("net.fabricmc:fabric-loader:${providers.gradleProperty("loader_version").get()}")
 
     // Fabric API. This is technically optional, but you probably want it anyway.
-    implementation("net.fabricmc.fabric-api:fabric-api:${providers.gradleProperty("fabric_api_version").get()}")
-    implementation("net.fabricmc:fabric-language-kotlin:${providers.gradleProperty("fabric_kotlin_version").get()}")
+    implementation(
+        "net.fabricmc.fabric-api:fabric-api:${
+            providers.gradleProperty("fabric_api_version").get()
+        }"
+    )
+    implementation(
+        "net.fabricmc:fabric-language-kotlin:${
+            providers.gradleProperty("fabric_kotlin_version").get()
+        }"
+    )
     testImplementation(kotlin("test"))
 }
 
@@ -71,6 +80,22 @@ tasks.jar {
 
     from("LICENSE") {
         rename { "${it}_$projectName" }
+    }
+}
+
+modrinth {
+    token.set(providers.environmentVariable("MODRINTH_TOKEN"))
+    projectId.set(providers.gradleProperty("modrinth_project_id"))
+    versionNumber.set(version.toString())
+    versionType.set("release")
+    uploadFile.set(tasks.jar)
+    gameVersions.add(providers.gradleProperty("minecraft_version").get())
+    loaders.add("fabric")
+    // Prints what would be uploaded instead of uploading: ./gradlew modrinth -Pmodrinth_dry_run
+    debugMode.set(providers.gradleProperty("modrinth_dry_run").isPresent)
+    dependencies {
+        required.project("fabric-api")
+        required.project("fabric-language-kotlin")
     }
 }
 
