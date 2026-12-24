@@ -1,17 +1,52 @@
-# You can override the included template(s) by including variable overrides
-# SAST customization: https://docs.gitlab.com/user/application_security/sast/#available-cicd-variables
-# Secret Detection customization: https://docs.gitlab.com/user/application_security/secret_detection/pipeline/configure/
-# Dependency Scanning customization: https://docs.gitlab.com/user/application_security/dependency_scanning/dependency_scanning_sbom/#customizing-analyzer-behavior
-# Container Scanning customization: https://docs.gitlab.com/user/application_security/container_scanning/#customizing-analyzer-behavior
-# Note that environment variables can be set in several places
-# See https://docs.gitlab.com/ci/variables/#cicd-variable-precedence
 stages:
-- test
-- secret-detection
-sast:
-  stage: test
+  - build
+  - test
+  - release
+
 include:
-- template: Security/SAST.gitlab-ci.yml
-- template: Security/Secret-Detection.gitlab-ci.yml
-secret_detection:
-  stage: secret-detection
+  - template: Security/SAST.gitlab-ci.yml
+  - template: Security/Secret-Detection.gitlab-ci.yml
+
+variables:
+  PACKAGE_NAME: preconnectpassword
+
+.gradle:
+  image: eclipse-temurin:25-jdk
+  before_script:
+    - echo "621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8  gradle/wrapper/gradle-wrapper.jar" | sha256sum -c -
+
+.release:
+  stage: release
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^v/
+
+build:
+  extends: .gradle
+  stage: build
+  script:
+    - ./gradlew build
+  artifacts:
+    paths:
+      - build/libs/
+
+check_tag:
+  extends: .release
+  stage: build
+  image: alpine:latest
+  script:
+    - |
+      version=$(grep '^version=' gradle.properties | cut -d= -f2)
+      if [ "$CI_COMMIT_TAG" != "v$version" ]; then
+        echo "Tag $CI_COMMIT_TAG does not match version=$version in gradle.properties"
+        exit 1
+      fi
+
+release:
+  extends: .release
+  image: registry.gitlab.com/gitlab-org/cli:latest
+  needs: [ build, check_tag ]
+  variables:
+    GLAB_ENABLE_CI_AUTOLOGIN: "true"
+    GITLAB_RELEASE_ASSETS_USE_PACKAGE_REGISTRY: "true"
+  script:
+    - glab release create "$CI_COMMIT_TAG" "build/libs/${PACKAGE_NAME}-${CI_COMMIT_TAG#v}.jar" --name "$CI_COMMIT_TAG" --notes "Release $CI_COMMIT_TAG"
