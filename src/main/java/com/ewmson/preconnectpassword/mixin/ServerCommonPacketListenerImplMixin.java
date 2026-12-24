@@ -25,7 +25,7 @@ public abstract class ServerCommonPacketListenerImplMixin {
     private void interceptDialogAction(
             MinecraftServer server,
             Identifier id,
-            Optional<Tag> payload,
+            @SuppressWarnings("OptionalUsedAsFieldOrParameterType") Optional<Tag> payload,
             Operation<Void> original
     ) {
         if ((Object) this instanceof ServerConfigurationPacketListenerImpl configHandler) {

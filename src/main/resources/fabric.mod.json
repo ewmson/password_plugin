@@ -1,35 +1,35 @@
 {
-	"schemaVersion": 1,
-	"id": "ewmson_preconnectpassword",
-	"version": "${version}",
-	"name": "PreConnectPassword",
-	"description": "This is an example description! Tell everyone what your mod is about!",
-	"authors": [
-		"Me!"
-	],
-	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
-	},
-	"license": "CC0-1.0",
-	"icon": "assets/preconnectpassword/icon.png",
-	"environment": "server",
-	"entrypoints": {
-		"main": [
-			{
-				"value": "com.ewmson.preconnectpassword.PreConnectPassword",
-				"adapter": "kotlin"
-			}
-		]
-	},
-	"mixins": [
-		"preconnectpassword.mixins.json"
-	],
-	"depends": {
-		"fabricloader": ">=0.20.1",
-		"minecraft": "~26.4.1",
-		"java": ">=25",
-		"fabric-api": "*",
-		"fabric-language-kotlin": "*"
-	}
+  "schemaVersion": 1,
+  "id": "ewmson_preconnectpassword",
+  "version": "${version}",
+  "name": "PreConnectPassword",
+  "description": "Allows a password prompt before connection, and if correct adds to the server allowlist.",
+  "authors": [
+    "Me!"
+  ],
+  "contact": {
+    "homepage": "https://fabricmc.net/",
+    "sources": "https://github.com/FabricMC/fabric-example-mod"
+  },
+  "license": "MITNC-1.0",
+  "icon": "assets/preconnectpassword/icon.png",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      {
+        "value": "com.ewmson.preconnectpassword.PreConnectPassword",
+        "adapter": "kotlin"
+      }
+    ]
+  },
+  "mixins": [
+    "preconnectpassword.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4.1",
+    "java": ">=25",
+    "fabric-api": "*",
+    "fabric-language-kotlin": "*"
+  }
 }
