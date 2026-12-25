@@ -9,9 +9,19 @@ include:
 
 variables:
   PACKAGE_NAME: preconnectpassword
+  GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle-home"
 
 .gradle:
   image: eclipse-temurin:25-jdk
+  cache:
+    key:
+      files:
+        - gradle/wrapper/gradle-wrapper.properties
+        - gradle.properties
+    paths:
+      - .gradle-home/caches/
+      - .gradle-home/wrapper/
+      - .gradle/loom-cache/
   before_script:
     - echo "621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8  gradle/wrapper/gradle-wrapper.jar" | sha256sum -c -
 
